@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prompt Engineering in ChatGPT - 2-Hour Class</title>
+    <style>
+        :root {
+            --bg-color: #f4f7f6;
+            --text-color: #333;
+            --primary-color: #2c3e50;
+            --secondary-color: #34495e;
+            --accent-color: #3498db;
+            --card-bg: #ffffff;
+            --bad-color-bg: #ffebee;
+            --bad-color-border: #ef5350;
+            --good-color-bg: #e8f5e9;
+            --good-color-border: #66bb6a;
+            --tip-color-bg: #e3f2fd;
+            --tip-color-border: #42a5f5;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 40px 20px;
+            border-radius: 0 0 10px 10px;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 2.5rem;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-top: 10px;
+        }
+
+        .intro-text {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 20px auto 0;
+            line-height: 1.5;
+        }
+
+        section {
+            background: var(--card-bg);
+            padding: 30px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            border-left: 5px solid var(--accent-color);
+        }
+
+        h2 {
+            color: var(--secondary-color);
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+
+        h3 {
+            color: var(--primary-color);
+            margin-top: 25px;
+        }
+
+        p,
+        li {
+            font-size: 1.05rem;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        .highlight-box {
+            padding: 15px;
+            border-left: 4px solid;
+            border-radius: 4px;
+            margin: 15px 0;
+        }
+
+        .bad-prompt {
+            background-color: var(--bad-color-bg);
+            border-color: var(--bad-color-border);
+        }
+
+        .good-prompt {
+            background-color: var(--good-color-bg);
+            border-color: var(--good-color-border);
+        }
+
+        .tip-box {
+            background-color: var(--tip-color-bg);
+            border-color: var(--tip-color-border);
+        }
+
+        .label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+        }
+
+        .bad-label {
+            color: #c62828;
+        }
+
+        .good-label {
+            color: #2e7d32;
+        }
+
+        .tip-label {
+            color: #1565c0;
+        }
+
+        code {
+            background-color: #eee;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        .comparison-table th {
+            background-color: #f8f9fa;
+        }
+
+        .activity-card {
+            border: 2px dashed var(--accent-color);
+            padding: 20px;
+            background-color: #fdfdfd;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+
+        .cheat-sheet {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .cheat-sheet {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+        }
+
+        /* Tabs Styling */
+        .tab-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+            margin-top: 30px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            color: var(--secondary-color);
+            border-radius: 5px;
+            transition: all 0.2s;
+        }
+
+        .tab-btn:hover {
+            background-color: #f1f1f1;
+        }
+
+        .tab-btn.active {
+            background-color: var(--accent-color);
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s;
+            border: 1px solid #eee;
+            padding: 20px;
+            border-radius: 8px;
+            background-color: #fafafa;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(5px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+    <script>
+        function openExample(evt, exampleName) {
+            var i, tabcontent, tablinks;
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].style.display = "none";
+                tabcontent[i].classList.remove("active");
+            }
+            tablinks = document.getElementsByClassName("tab-btn");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].classList.remove("active");
+            }
+            document.getElementById(exampleName).style.display = "block";
+            document.getElementById(exampleName).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+    </script>
+</head>
+
+<body>
+
+    <header>
+        <h1>Prompt Engineering in ChatGPT</h1>
+        <!-- <div class="subtitle">2-Hour Beginner-Friendly Class</div> -->
+        <p class="intro-text">
+            Welcome! Today we are not learning "coding" or complex tech. We are simply learning <strong>how to talk
+                clearly</strong> to an AI assistant to get the best results. Think of it as learning to delegate tasks
+            effectively.
+        </p>
+    </header>
+
+    <div class="container">
+
+        <!-- SECTION 1: What is Prompt Engineering? -->
+        <section id="basics">
+            <h2>1. What is Prompt Engineering?</h2>
+
+            <h3>Concept Simplified</h3>
+            <p><strong>Prompt Engineering</strong> is just a fancy term for <strong>"Giving Clear
+                    Instructions."</strong></p>
+            <p>Imagine ChatGPT is a very smart, enthusiastic, but new intern in your office. It doesn't know your
+                business, your style, or what you want unless you tell it.</p>
+
+            <div class="highlight-box tip-box">
+                <span class="label tip-label">Real-Life Analogy</span>
+                If you tell an intern "Write an email," they will stare at you. <br>
+                If you say, "Write a polite apology email to Mr. Smith for the delay in his order," they get to work
+                immediately.
+            </div>
+
+            <h3>Why AI Needs Instructions?</h3>
+            <ul>
+                <li>It doesn't know who you are.</li>
+                <li>It doesn't know your goal.</li>
+                <li>It assumes things (often wrongly) if you don't clarify.</li>
+            </ul>
+
+            <h3>Common Wrong Assumptions</h3>
+            <ul>
+                <li>❌ "It should just know what I mean." (It doesn't)</li>
+                <li>❌ "I need to talk like a robot." (No, talk like a human)</li>
+                <li>❌ "Short prompts are better." (Usually, detailed is better)</li>
+            </ul>
+        </section>
+
+
+        <!-- SECTION 2: How ChatGPT Thinks -->
+        <section id="how-it-thinks">
+            <h2>2. How ChatGPT Thinks</h2>
+            <p>It's not magic. It's a text predictor. It completes patterns.</p>
+
+            <h3>The Mental Model</h3>
+            <p style="font-size: 1.2rem; text-align: center; margin: 20px 0;">
+                <strong>Input</strong> ➔ <strong>Context</strong> ➔ <strong>Instruction</strong> ➔
+                <strong>Output</strong>
+            </p>
+
+            <h3>Why Unclear Prompts Fail</h3>
+            <p>If you give an unclear input, the AI has to <strong>guess</strong> the context. Its guesses are often
+                generic and boring.</p>
+
+            <div class="comparison-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Unclear Input</th>
+                            <th>AI's Guess (Context)</th>
+                            <th>Result</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>"Plan a trip."</td>
+                            <td>Generic tourist? Any country? Cheap?</td>
+                            <td>Boring, generic list of popular places.</td>
+                        </tr>
+                        <tr>
+                            <td>"Marketing ideas."</td>
+                            <td>For Coca-Cola? For a lemonade stand?</td>
+                            <td>Useless, broad advice.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p><strong>Limit:</strong> It cannot read your mind. It only knows what you type in the box.</p>
+        </section>
+
+
+        <!-- SECTION 3: Anatomy of a Prompt -->
+        <section id="anatomy">
+            <h2>3. Anatomy of a Prompt (The Secret Formula)</h2>
+            <p>A perfect prompt usually has 5 parts. You don't always need all 5, but using them helps.</p>
+
+            <!-- ROLE -->
+            <h3>A. Role (Who is the AI?)</h3>
+            <p>Tell the AI who to be. This sets the tone and expertise.</p>
+            <div class="highlight-box bad-prompt">
+                <span class="label bad-label">Bad</span>
+                "Write a fitness plan."
+            </div>
+            <div class="highlight-box good-prompt">
+                <span class="label good-label">Good</span>
+                "Act as a professional personal trainer with 10 years of experience in weight loss for seniors..."
+            </div>
+
+            <!-- TASK -->
+            <h3>B. Task (What to do?)</h3>
+            <p>Start with an action verb. Be specific.</p>
+            <div class="highlight-box bad-prompt">
+                <span class="label bad-label">Bad</span>
+                "Help me with this."
+            </div>
+            <div class="highlight-box good-prompt">
+                <span class="label good-label">Good</span>
+                "Draft a 3-day workout schedule."
+            </div>
+
+            <!-- CONTEXT -->
+            <h3>C. Context (The Background)</h3>
+            <p>Give the details: Who is it for? Why are we doing this?</p>
+            <div class="highlight-box bad-prompt">
+                <span class="label bad-label">Bad</span>
+                "For a client."
+            </div>
+            <div class="highlight-box good-prompt">
+                <span class="label good-label">Good</span>
+                "My client is a 60-year-old male with knee pain who wants to stay active but avoid high impact."
+            </div>
+
+            <!-- Restriction -->
+            <h3>D. Restriction (The Rules)</h3>
+            <p>What should it AVOID? How long should it be?</p>
+            <div class="highlight-box bad-prompt">
+                <span class="label bad-label">Bad</span>
+                (No Restriction given - AI writes an essay)
+            </div>
+            <div class="highlight-box good-prompt">
+                <span class="label good-label">Good</span>
+                "Do not include running or jumping exercises. Keep the explanation for each exercise under 2 sentences."
+            </div>
+
+            <!-- OUTPUT FORMAT -->
+            <h3>E. Output Format (The Look)</h3>
+            <p>Table? List? Email? Python Code?</p>
+            <div class="highlight-box bad-prompt">
+                <span class="label bad-label">Bad</span>
+                (Default text block)
+            </div>
+            <div class="highlight-box good-prompt">
+                <span class="label good-label">Good</span>
+                "Format the result as a table with columns: Day, Exercise, Duration, and Safety Note."
+            </div>
+
+
+            <!-- NEW INTERACTIVE EXAMPLES -->
+            <h3 style="margin-top: 50px; border-top: 2px dashed #ddd; padding-top: 20px;">Putting it all together:
+                Diverse Examples</h3>
+            <p>Click below to see how this formula works for different goals:</p>
+
+            <div class="tab-nav">
+                <button class="tab-btn active" onclick="openExample(event, 'ex-writing')">Writing</button>
+                <button class="tab-btn" onclick="openExample(event, 'ex-learning')">Learning</button>
+                <button class="tab-btn" onclick="openExample(event, 'ex-image')">Image Gen</button>
+                <button class="tab-btn" onclick="openExample(event, 'ex-video')">Video Gen (Gemini)</button>
+                <button class="tab-btn" onclick="openExample(event, 'ex-coding')">Coding</button>
+            </div>
+
+            <!-- TAB 1: Writing -->
+            <div id="ex-writing" class="tab-content active" style="display: block;">
+                <h4>📝 Professional Writing Example</h4>
+                <div class="highlight-box good-prompt">
+                    <span class="label good-label">Full Prompt</span>
+                    "<strong>Role:</strong> Act as a professional HR manager.<br>
+                    <strong>Task:</strong> Write a polite but firm email to employees about the new 'No Remote Work on
+                    Fridays' policy.<br>
+                    <strong>Context:</strong> Productivity dips on Fridays. We want to bring back team energy.<br>
+                    <strong>Restriction:</strong> Do not sound angry or passive-aggressive. Keep it under 150 words.<br>
+                    <strong>Output Format:</strong> Standard email format with Subject Line."
+                </div>
+            </div>
+
+            <!-- TAB 2: Learning -->
+            <div id="ex-learning" class="tab-content">
+                <h4>🧠 Learning Complex Topics</h4>
+                <div class="highlight-box good-prompt">
+                    <span class="label good-label">Full Prompt</span>
+                    "<strong>Role:</strong> Act as a friendly tech tutor.<br>
+                    <strong>Task:</strong> Explain 'Blockchain Technology' to me.<br>
+                    <strong>Context:</strong> I am a business student trying to understand crypto.<br>
+                    <strong>Restriction:</strong> Use no jargon. Use a simple analogy involving a shared digital
+                    notebook.<br>
+                    <strong>Output Format:</strong> A 3-point bulleted summary."
+                </div>
+            </div>
+
+            <!-- TAB 3: Image -->
+            <div id="ex-image" class="tab-content">
+                <h4>🎨 Image Generation (DALL-E / Midjourney)</h4>
+                <div class="highlight-box good-prompt">
+                    <span class="label good-label">Full Prompt</span>
+                    "<strong>Subject:</strong> A futuristic eco-city.<br>
+                    <strong>Style:</strong> Cyberpunk meets Solarpunk, neon lights with green plants.<br>
+                    <strong>View:</strong> Wide-angle drone shot.<br>
+                    <strong>Lighting:</strong> Golden hour sunset.<br>
+                    <strong>Restriction:</strong> No human faces, high resolution 4k style."
+                </div>
+            </div>
+
+            <!-- TAB 4: Video -->
+            <div id="ex-video" class="tab-content">
+                <h4>🎥 Video Creation (Gemini / Sora)</h4>
+                <div class="highlight-box good-prompt">
+                    <span class="label good-label">Full Prompt</span>
+                    "<strong>Task:</strong> Generate a video of a robot chef cooking pasta.<br>
+                    <strong>Style:</strong> Pixar animation style, cute and bubbly.<br>
+                    <strong>Action:</strong> The robot clumsily drops a tomato and looks shocked.<br>
+                    <strong>Atmosphere:</strong> Warm kitchen lighting, steam rising from the pot.<br>
+                    <strong>Format:</strong> 10-second loop."
+                </div>
+            </div>
+
+            <!-- TAB 5: Coding -->
+            <div id="ex-coding" class="tab-content">
+                <h4>💻 Coding / Scripting</h4>
+                <div class="highlight-box good-prompt">
+                    <span class="label good-label">Full Prompt</span>
+                    "<strong>Role:</strong> Act as a Python Expert.<br>
+                    <strong>Task:</strong> Write a script to rename all '.jpg' files in a folder to 'image_1.jpg',
+                    'image_2.jpg', etc.<br>
+                    <strong>Context:</strong> I'm organizing my photo album.<br>
+                    <strong>Restriction:</strong> Handle errors if the folder is empty. Use the `os` library.<br>
+                    <strong>Output Format:</strong> Complete executable Python code block."
+                </div>
+            </div>
+        </section>
+
+
+        <!-- SECTION 4: Prompt Improvement Framework -->
+        <section id="framework">
+            <h2>4. Prompt Improvement Framework</h2>
+            <p>Don't settle for the first thought. Evolve your prompt.</p>
+
+            <div class="comparison-table">
+                <table>
+                    <tr>
+                        <th width="30%">Level</th>
+                        <th>Prompt</th>
+                        <th>Why it's better</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Level 1 (Lazy)</strong></td>
+                        <td>"Write a post about shoes."</td>
+                        <td>Too unclear. Could be anything.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Level 2 (Specific)</strong></td>
+                        <td>"Write an Instagram post about our new leather boots for winter."</td>
+                        <td>Adds platform and product. Better.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Level 3 (Pro)</strong></td>
+                        <td>"Act as a fashion influencer. Write an engaging Instagram caption for our new 'Everest'
+                            leather boots. Mention they are waterproof but stylish. Use emojis. Target audience: City
+                            commuters."</td>
+                        <td>Adds Role, Context, Tone, and Restriction.</td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+
+
+        <!-- SECTION 5: Domain-Based Examples -->
+        <section id="examples">
+            <h2>5. Real-World Examples (By Field)</h2>
+            <p>Find your field below and see how to use this.</p>
+
+            <!-- FASHION DESIGN -->
+            <h3>👗 Fashion Design</h3>
+            <div class="highlight-box good-prompt">
+                <span class="label good-label">Live Demo Prompt</span>
+                "Act as a fashion trend analyst. I am designing a summer collection for Gen Z women. Create a mood board
+                description based on the theme 'Cyber-Nature'. List 5 key color palettes (with hex codes) and 3 fabric
+                suggestions that blend organic textures with futuristic finish."
+            </div>
+            <p><em>Use case: Brainstorming concepts and color theory.</em></p>
+
+            <!-- INTERIOR DESIGN -->
+            <h3>🛋️ Interior Design</h3>
+            <div class="highlight-box good-prompt">
+                <span class="label good-label">Live Demo Prompt</span>
+                "I am an interior designer working on a small 1-bedroom apartment (40sqm). The client loves Scandinavian
+                style but needs a home office. Suggest 3 layout options that maximize space. For each option, explain
+                where to place the desk to ensure good lighting for video calls."
+            </div>
+            <p><em>Use case: Space planning and client problem solving.</em></p>
+
+            <!-- ARCHITECTURE -->
+            <h3>🏛️ Architecture</h3>
+            <div class="highlight-box good-prompt">
+                <span class="label good-label">Live Demo Prompt</span>
+                "Describe the concept for a sustainable community center in a humid climate. Focus on passive cooling
+                techniques. Write a paragraph for a design proposal board that explains how the roof structure aids in
+                rainwater harvesting and ventilation."
+            </div>
+            <p><em>Use case: Writing design narratives and technical descriptions.</em></p>
+
+            <!-- AUTOCAD / DRAFTING -->
+            <h3>📐 AutoCAD / Technical</h3>
+            <div class="highlight-box good-prompt">
+                <span class="label good-label">Live Demo Prompt</span>
+                "I need an AutoLISP script to help me in AutoCAD. Write a script that automatically selects all layers
+                named 'WALLS' and changes their color to Red. Explain how to load this script into AutoCAD for a
+                beginner."
+            </div>
+            <p><em>Use case: Automating boring tasks and generating scripts.</em></p>
+
+            <!-- POWER BI / ANALYTICS -->
+            <h3>📊 Power BI / Data</h3>
+            <div class="highlight-box good-prompt">
+                <span class="label good-label">Live Demo Prompt</span>
+                "I have a Sales table with columns: Date, Region, Product, and Revenue. I need a DAX measure to
+                calculate the Year-over-Year growth percentage. Explain the formula step-by-step so I can understand the
+                logic."
+            </div>
+            <p><em>Use case: Troubleshooting formulas and learning complex syntax.</em></p>
+
+            <!-- GRAPHIC DESIGN -->
+            <h3>🎨 Graphic Design</h3>
+            <div class="highlight-box good-prompt">
+                <span class="label good-label">Live Demo Prompt</span>
+                "I need to explain the concept of 'Kerning' to a client who thinks the text looks weird. Write a polite,
+                professional email explaining what kerning is and why adjusting it improves the logo's readability. Keep
+                it under 100 words."
+            </div>
+            <p><em>Use case: Client communication and design rationale.</em></p>
+
+            <!-- FULL STACK -->
+            <h3>💻 Full-Stack Development</h3>
+            <div class="highlight-box good-prompt">
+                <span class="label good-label">Live Demo Prompt</span>
+                "Act as a senior React developer. I have a bug in my `useEffect` hook where data loops infinitely. Here
+                is the code snippet: [Paste Code]. Explain why this is happening and provide the corrected code with
+                comments."
+            </div>
+            <p><em>Use case: Debugging and code review.</em></p>
+
+            <!-- GENERAL OFFICE -->
+            <h3>🏢 General Office / Students</h3>
+            <div class="highlight-box good-prompt">
+                <span class="label good-label">Live Demo Prompt</span>
+                "I have a meeting transcript below. Summarize the 3 key action items and assign them to: John (Finance),
+                Sarah (Marketing), and Mike (Ops). Format it as a checklist."
+            </div>
+        </section>
+
+
+        <!-- SECTION 6: Common Mistakes -->
+        <section id="mistakes">
+            <h2>6. Common Beginner Mistakes</h2>
+            <div class="cheat-sheet">
+                <div>
+                    <h3>❌ The "Google Search" Habit</h3>
+                    <p>Typing keywords like "marketing tips" instead of full sentences. <strong>Fix:</strong> Talk to it
+                        like a person.</p>
+                </div>
+                <div>
+                    <h3>❌ The "Mind Reader"</h3>
+                    <p>Assuming it knows your specific business context without you telling it. <strong>Fix:</strong>
+                        Provide the background.</p>
+                </div>
+                <div>
+                    <h3>❌ The "Kitchen Sink"</h3>
+                    <p>Asking 10 different unrelated things in one long paragraph. <strong>Fix:</strong> Break it down
+                        into steps.</p>
+                </div>
+                <div>
+                    <h3>❌ Ignoring Output Format</h3>
+                    <p> getting a wall of text when you wanted a bulleted list. <strong>Fix:</strong> Say "Format as a
+                        list".</p>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- SECTION 7: Live Activities -->
+        <section id="activities">
+            <h2>7. Live Activities</h2>
+            <p>Let's wake up! Try these now.</p>
+
+            <div class="activity-card">
+                <h3>Activity 1: Fix this Search Query</h3>
+                <p><strong>Bad input:</strong> "Cafe design."</p>
+                <p><strong>Your Turn:</strong> Turn this into a specific Interior Design prompt for a small vegan cafe
+                    in Kerala.</p>
+            </div>
+
+            <div class="activity-card">
+                <h3>Activity 2: The Email Converter</h3>
+                <p><strong>Scenario:</strong> You are late delivering a project to a client.</p>
+                <p><strong>Your Turn:</strong> Ask ChatGPT to write the email. Try once being "Casual" and once being
+                    "Formal Corporate". Compare the results.</p>
+            </div>
+
+            <div class="activity-card">
+                <h3>Activity 3: Roleplay</h3>
+                <p><strong>Your Turn:</strong> Tell ChatGPT: "Act as a tough debate opponent. I believe remote work is
+                    bad for productivity. Argue against me."</p>
+                <p>See how it changes its tone to be argumentative but logical.</p>
+            </div>
+        </section>
+
+
+        <!-- SECTION 8: Reusable Templates -->
+        <section id="templates">
+            <h2>8. Reusable Prompt Templates</h2>
+            <p>Copy and paste these.</p>
+
+            <div class="highlight-box tip-box">
+                <span class="label tip-label">Universal Task Template</span>
+                "Act as a <strong>[ROLE]</strong>. I need you to <strong>[TASK]</strong>. <br>
+                <strong>Context:</strong> <strong>[INSERT CONTEXT]</strong>. <br>
+                <strong>Restriction:</strong> <strong>[INSERT RULES]</strong>. <br>
+                <strong>Output Format:</strong> <strong>[TABLE/LIST/TEXT]</strong>."
+            </div>
+
+            <div class="highlight-box tip-box">
+                <span class="label tip-label">Study Assistant Template</span>
+                "I am a student learning <strong>[TOPIC]</strong>. Explain the concept of <strong>[SPECIFIC
+                    CONCEPT]</strong> to me like I am 12 years old. Use an analogy from real life to help me
+                understand."
+            </div>
+
+            <div class="highlight-box tip-box">
+                <span class="label tip-label">Design Idea Generator</span>
+                "Give me 5 creative ideas for <strong>[PROJECT]</strong>. The style should be <strong>[STYLE
+                    NAME]</strong>. For each idea, briefly describe the visual aesthetic and the feeling it evokes."
+            </div>
+        </section>
+
+
+        <!-- SECTION 9: Cheat Sheet -->
+        <section id="cheatsheet">
+            <h2>9. Final Cheat Sheet</h2>
+            <div class="cheat-sheet">
+                <div class="highlight-box good-prompt">
+                    <span class="label good-label">✅ DO</span>
+                    <ul>
+                        <li>Be specific.</li>
+                        <li>Give context.</li>
+                        <li>Assign a persona (Role).</li>
+                        <li>Ask for a specific format.</li>
+                        <li>Iterate (ask it to change things).</li>
+                    </ul>
+                </div>
+                <div class="highlight-box bad-prompt">
+                    <span class="label bad-label">❌ DON'T</span>
+                    <ul>
+                        <li>Be unclear.</li>
+                        <li>Assume it knows your life.</li>
+                        <li>Use keywords like a Google search.</li>
+                        <li>Accept the first answer if it's bad.</li>
+                    </ul>
+                </div>
+            </div>
+            <p style="text-align: center; margin-top: 20px;"><em>Tip: Take a photo of this section!</em></p>
+        </section>
+
+    </div>
+
+</body>
+
+</html>
